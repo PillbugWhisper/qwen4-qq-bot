@@ -4,6 +4,25 @@
 
 > 本项目只包含集成代码与部署文档，**不包含模型权重、Strata 引擎、NapCat、Python 运行时或任何个人配置**。
 
+## 使用的开源项目与致谢
+
+本项目是在以下开源项目、模型和协议之上做的集成，**与这些项目没有隶属或官方关系**。感谢各项目的作者和贡献者；使用、分发或二次开发时请遵守各自的许可证。
+
+| 项目 | 在本项目中的用途 | 许可证 / 说明 | 链接 |
+| --- | --- | --- | --- |
+| **Strata** | Qwen4 推理引擎；`qwen4/strata_tokenizer.py` 源自其实现 | MIT | <https://github.com/Niko1221/Strata> |
+| **Qwen4-35B-A3B** | 主模型；本项目不重新分发权重 | 模型许可证归 Qwen 团队；Unsloth 量化页标注 Apache-2.0 | <https://huggingface.co/Qwen/Qwen4-35B-A3B> |
+| **Unsloth** | Qwen4 GGUF 量化（`UD-IQ4_XS`）与视觉 `mmproj` | Apache-2.0（见模型页） | <https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF> |
+| **NapCatQQ** | QQ 协议端，提供 OneBot 11 HTTP API 与事件推送 | 以其仓库许可证为准 | <https://github.com/NapNeko/NapCatQQ> |
+| **OneBot 11** | QQ 机器人通信协议 | 社区协议规范 | <https://github.com/botuniverse/onebot-11> |
+| **llama.cpp** | 可选的 DeepSeek-R1-8B 推理后端 | MIT | <https://github.com/ggml-org/llama.cpp> |
+| **faster-whisper** | B 站视频语音转写 | MIT | <https://github.com/SYSTRAN/faster-whisper> |
+| **yt-dlp** | B 站视频下载 | Unlicense | <https://github.com/yt-dlp/yt-dlp> |
+| **imageio-ffmpeg** | 提取音频/关键帧所需的 ffmpeg | BSD-2-Clause | <https://github.com/imageio/imageio-ffmpeg> |
+| **DeepSeek-R1-8B** | 可选备用模型；本项目不重新分发权重 | 权重许可证归 DeepSeek | <https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B> |
+
+更完整的许可证说明、仓库内引用的文件和“不随仓库分发”的边界见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。如果你是本表项目的作者并希望调整署名或链接，欢迎提交 issue。
+
 ## 功能
 
 - **Qwen4-35B-A3B 本地服务**：Strata 推理引擎 + 8GB 显存，32K 上下文；OpenAI 兼容 `/v1/chat/completions` 与简单 Web UI。
