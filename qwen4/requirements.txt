@@ -1,0 +1,4 @@
+# Audio/image and tokenizer helpers used by qwen4_server.py.
+Pillow>=10
+numpy>=1.26
+regex>=2024.1.1

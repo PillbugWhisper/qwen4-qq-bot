@@ -1,0 +1,5 @@
+# QQ bridge itself uses only the Python standard library.
+# Bilibili video understanding (install into video_python, e.g. C:\Python312):
+yt-dlp>=2025.1.1
+faster-whisper>=1.2.0
+imageio-ffmpeg>=0.6.0
