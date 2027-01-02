@@ -294,3 +294,12 @@ C:\Python312\python.exe qq_bot.py
 ## License
 
 MIT © 2026 PillbugWhisper
+## Blender 建模（可选）
+
+本地 Qwen4 也可以驱动 Blender 自动建模：lender/blender_bridge.py 在 Blender 内提供 localhost 控制桥，lender/blender_agent.py 让 Qwen4 生成 bpy 代码、执行、失败后自动修正，并把结果保存为 .blend。
+
+- 启动桥：运行 lender/start-blender-bridge.bat（会新开一个 factory-startup 的 Blender，不碰你原来的场景），或在已有 Blender 的 Python Console 执行桥脚本。
+- 建模：C:\Python312\python.exe blender\blender_agent.py "创建一个科幻能量塔"。
+- 详细说明、安全边界和已知限制见 [blender/README.md](blender/README.md)。
+
+该功能只监听 127.0.0.1:8765，需要 Qwen4 服务（127.0.0.1:8080）已启动；不建议暴露到公网。
